@@ -45,9 +45,9 @@ OLED 驱动说明：SDK 1.0 的硬件 SPI 底层未实现（链接期缺 `hi_spi
 ```
 focusmate/   全部源码（BUILD.gn + 9 组模块 .c/.h）
 docs/        开发交接文档（项目规划/验收清单）+ 调试全记录（14 个问题的根因-修复-证据）
-firmware/    可直接烧录的正式版固件（Hi3861_wifiiot_app_allinone.bin）
-assets/      官方引脚功能图
 ```
+
+> 可直接烧录的固件（`Hi3861_wifiiot_app_allinone.bin`）与官方引脚图随项目资料本地留存，仓库只含源码与文档。
 
 ## 构建与烧录
 

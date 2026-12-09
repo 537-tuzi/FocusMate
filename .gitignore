@@ -5,6 +5,10 @@
 out/
 build/
 
+# 二进制资产（本地留存，不入库）
+firmware/
+assets/
+
 # 系统文件
 Thumbs.db
 .DS_Store
