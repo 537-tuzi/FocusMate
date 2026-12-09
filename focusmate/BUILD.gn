@@ -1,0 +1,18 @@
+static_library("focusmate") {
+    sources = [
+        "focusmate.c",
+        "fm_aht20.c",
+        "fm_ssd1306.c",
+        "fm_oled_ui.c",
+        "fm_button.c",
+        "fm_timer_sm.c",
+        "fm_env_alert.c",
+        "fm_beeper.c",
+    ]
+
+    include_dirs = [
+        "//utils/native/lite/include",
+        "//kernel/liteos_m/components/cmsis/2.0",
+        "//base/iot_hardware/interfaces/kits/wifiiot_lite",
+    ]
+}

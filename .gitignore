@@ -1,0 +1,10 @@
+# 构建产物与临时文件
+*.o
+*.a
+*.bin.tmp
+out/
+build/
+
+# 系统文件
+Thumbs.db
+.DS_Store
