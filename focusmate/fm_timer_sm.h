@@ -11,8 +11,8 @@ typedef enum {
     FM_DONE,        /* 完成 */
 } FmState;
 
-/* 演示时长 1 分钟（第 5 天连续运行测试改回 25：FM_FOCUS_MIN 25） */
-#define FM_FOCUS_MIN_DEMO 25
+/* 专注时长（分钟）：正式值 25 分钟 */
+#define FM_FOCUS_MIN 25
 
 void     TimerSM_Init(void);
 void     TimerSM_OnButton(ButtonEvent evt);  /* 按键事件驱动状态转换 */

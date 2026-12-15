@@ -16,7 +16,6 @@
 
 static AlarmType s_prev = ALARM_NONE;      /* 上一轮告警，用于边沿判定 */
 static uint32_t  s_lastBeepTick = 0u - FM_COOL_TICKS;  /* 冷却初始即就绪：开机首 60s 内越界照常短鸣（无符号回绕） */
-static uint8_t   s_sensorErrBeeped = 0;    /* 异常提示只播报一次 */
 
 void EnvAlert_Init(void)
 {
@@ -43,11 +42,7 @@ AlarmType EnvAlert_Check(const FmEnvData *env)
 
     if (env == NULL || !env->ok) {
         cur = ALARM_SENSOR_ERR;            /* 异常：亮灯显示，不蜂鸣（F1 验收） */
-        if (!s_sensorErrBeeped) {
-            s_sensorErrBeeped = 1;
-        }
     } else {
-        s_sensorErrBeeped = 0;
         cur = Classify(env->tempC, env->humi);
         uint8_t edge = (s_prev == ALARM_NONE || cur != s_prev);
         if (cur != ALARM_NONE && edge && (now - s_lastBeepTick) >= FM_COOL_TICKS) {

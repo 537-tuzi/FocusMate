@@ -64,13 +64,13 @@ void OledUI_Render(const FmUiModel *m)
 
     DrawLine(UI_PAGE_STATE, 0, StateText(m->state));
 
-    (void)sprintf(buf, "%02u:%02u", m->remainSec / 60u, m->remainSec % 60u);
+    (void)snprintf(buf, sizeof(buf), "%02u:%02u", m->remainSec / 60u, m->remainSec % 60u);
     DrawLine(UI_PAGE_TIMER, 1, buf);
 
     if (m->env != NULL && m->env->ok) {
         int t10 = (int)(m->env->tempC * 10.0f + 0.5f);
         int h1  = (int)(m->env->humi + 0.5f);
-        (void)sprintf(buf, "T:%d.%dC H:%d%%", t10 / 10, t10 % 10, h1);
+        (void)snprintf(buf, sizeof(buf), "T:%d.%dC H:%d%%", t10 / 10, t10 % 10, h1);
     } else {
         (void)strcpy(buf, "SENSOR ERR");
     }

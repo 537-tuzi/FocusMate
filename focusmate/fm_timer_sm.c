@@ -4,7 +4,7 @@
 
 /* LiteOS 默认 100Hz tick（10ms/节拍）；计时全程用 tick 差值，不受循环延迟影响 */
 #define FM_TICK_PER_SEC 100u
-#define FM_TOTAL_TICKS  ((uint32_t)FM_FOCUS_MIN_DEMO * 60u * FM_TICK_PER_SEC)
+#define FM_TOTAL_TICKS  ((uint32_t)FM_FOCUS_MIN * 60u * FM_TICK_PER_SEC)
 
 static FmState  s_state = FM_IDLE;
 static uint32_t s_startTick = 0;     /* 本段专注的起始 tick */

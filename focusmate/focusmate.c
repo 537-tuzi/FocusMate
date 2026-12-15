@@ -22,11 +22,6 @@
 #define FM_SAMPLE_EVERY   100u   /* 100 轮 = 2s 采样一次 */
 #define FM_UI_EVERY       5u     /* 5 轮 = 100ms 渲染一次（内部脏检查兜底） */
 
-__attribute__((unused)) static void LedSet(uint8_t on)
-{
-    GpioSetOutputVal(WIFI_IOT_IO_NAME_GPIO_2, on ? 1u : 0u);   /* 板载 LED：告警/异常亮 */
-}
-
 static void *FocusMateTask(const char *arg)
 {
     (void)arg;
