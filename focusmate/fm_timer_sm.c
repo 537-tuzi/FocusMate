@@ -39,7 +39,7 @@ void TimerSM_OnButton(ButtonEvent evt)
         break;
     case FM_PAUSE:
         if (evt == BTN_EVT_SHORT) {
-            s_startTick = now - s_elapsedTicks;    /* 时间戳校正，继续走 */
+            s_startTick = now;                     /* 本段重新起表，s_elapsedTicks 保留累计（勿校正起点，否则双倍计数） */
             s_state = FM_FOCUS;
         } else {
             s_state = FM_IDLE;

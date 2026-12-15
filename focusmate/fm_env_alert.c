@@ -15,7 +15,7 @@
 #define LED_GPIO   WIFI_IOT_IO_NAME_GPIO_2
 
 static AlarmType s_prev = ALARM_NONE;      /* 上一轮告警，用于边沿判定 */
-static uint32_t  s_lastBeepTick = 0;       /* 上次告警蜂鸣时刻 */
+static uint32_t  s_lastBeepTick = 0u - FM_COOL_TICKS;  /* 冷却初始即就绪：开机首 60s 内越界照常短鸣（无符号回绕） */
 static uint8_t   s_sensorErrBeeped = 0;    /* 异常提示只播报一次 */
 
 void EnvAlert_Init(void)
